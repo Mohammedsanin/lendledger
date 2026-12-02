@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* slice-style: near-black canvas, magenta accent, green "protected" chips */
+    --background: 240 9% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 7% 8%;
+    --card-foreground: 0 0% 98%;
+    --muted: 240 6% 13%;
+    --muted-foreground: 240 4% 64%;
+    --accent: 240 6% 14%;
+    --accent-foreground: 0 0% 98%;
+    --primary: 300 90% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 0 0% 98%;
+    --destructive: 0 80% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 62% 52%;
+    --warning: 38 92% 58%;
+    --border: 240 6% 14%;
+    --input: 240 6% 18%;
+    --ring: 300 90% 55%;
+    --radius: 1rem;
+    color-scheme: dark;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .field {
+    @apply flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
