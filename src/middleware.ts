@@ -3,6 +3,16 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /** Refreshes the Supabase session cookie and bounces signed-out users to /login. */
 export async function middleware(req: NextRequest) {
+  // Fail with a readable message instead of MIDDLEWARE_INVOCATION_FAILED when env is missing.
+  const missing = ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "ADMIN_EMAIL"].filter((k) => !process.env[k]);
+  if (missing.length) {
+    return new NextResponse(
+      `LendLedger isn't configured: missing ${missing.join(", ")}.\n` +
+        "Add them in Vercel → Project → Settings → Environment Variables, then Redeploy.",
+      { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } },
+    );
+  }
+
   let res = NextResponse.next({ request: req });
 
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
